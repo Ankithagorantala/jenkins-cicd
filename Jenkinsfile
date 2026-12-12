@@ -1,27 +1,30 @@
-
 pipeline {
     agent any
+
+    environment {
+        DOCKER = '"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe"'
+    }
 
     stages {
         stage('Build') {
             steps {
                 echo 'Building Docker image...'
-                bat 'docker build -t jenkins-cicd:v1 .'
+                bat '%DOCKER% build -t jenkins-cicd:v1 .'
             }
         }
 
         stage('Test') {
             steps {
                 echo 'Testing the application...'
-                bat 'docker run --rm jenkins-cicd:v1 sh -c "test -f /usr/share/nginx/html/index.html"'
+                bat '%DOCKER% run --rm jenkins-cicd:v1 sh -c "test -f /usr/share/nginx/html/index.html"'
             }
         }
 
         stage('Deploy') {
             steps {
                 echo 'Deploying the application...'
-                bat 'docker rm -f jenkins-app || exit /b 0'
-                bat 'docker run -d -p 8081:80 --name jenkins-app jenkins-cicd:v1'
+                bat '%DOCKER% rm -f jenkins-app || exit /b 0'
+                bat '%DOCKER% run -d -p 8081:80 --name jenkins-app jenkins-cicd:v1'
             }
         }
     }
