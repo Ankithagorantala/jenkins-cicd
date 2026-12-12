@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        DOCKER = '"C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe"'
+        DOCKER = '"C:\\Users\\Ankitha\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe"'
     }
 
     stages {
